@@ -4,6 +4,11 @@ const express = require('express');
 // import express from "express"
 
 const app = express();
+const githubdata = {
+    "name" : 'Om',
+    "message" : 'Hello, Om...'
+}
+// const github = fetch('https://api.github.com/users/hiteshchoudhary');
 // const port = 3000; //added to .env file
 
 app.get('/',(request,response) => {
@@ -12,6 +17,10 @@ app.get('/',(request,response) => {
 
 app.get('/om',(request,response) => {
     response.send('omchavan123')
+})
+
+app.get('/githubdata',(request,response) => {
+    response.json({ message: "Hello from GitHub route!" })
 })
 
 app.get('/login',(request,response) => {
@@ -23,5 +32,5 @@ app.get('/login',(request,response) => {
 // })
 
 app.listen(process.env.PORT,() => {
-    console.log(`Example app listening on port ${port}`);
+    console.log(`Example app listening on port ${process.env.PORT}`);
 })
